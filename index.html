@@ -341,6 +341,134 @@
   .menu-item.danger:hover { background: linear-gradient(90deg, rgba(255,90,90,.18), rgba(255,90,90,.05)); }
   .menu-icon { font-size:15px; flex-shrink:0; width:20px; display:flex; align-items:center; justify-content:center; }
 
+  /* ============== Permission Card ============== */
+  .perm-overlay {
+    position: fixed; inset: 0; z-index: 300;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    background: radial-gradient(ellipse at center, rgba(24,12,0,.78), rgba(0,0,0,.9));
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    opacity: 0; pointer-events: none;
+    transition: opacity .35s ease;
+  }
+  .perm-overlay.show { opacity: 1; pointer-events: auto; }
+
+  .perm-card {
+    position: relative; overflow: hidden;
+    width: min(92vw, 430px);
+    padding: 26px 22px 20px;
+    border-radius: 26px;
+    text-align: center;
+    background:
+      radial-gradient(ellipse 100% 45% at 50% 0%, rgba(255,140,0,.18), transparent 62%),
+      linear-gradient(180deg, #241709 0%, #130c05 100%);
+    border: 1px solid rgba(255,160,40,.38);
+    box-shadow:
+      0 32px 90px rgba(0,0,0,.8),
+      0 0 70px rgba(255,120,0,.18),
+      inset 0 1px 0 rgba(255,255,255,.08);
+    transform: translateY(20px) scale(.95);
+    transition: transform .45s cubic-bezier(.34,1.35,.64,1);
+  }
+  .perm-overlay.show .perm-card { transform: translateY(0) scale(1); }
+  .perm-card::before {
+    content:""; position:absolute; top:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, transparent, rgba(255,200,130,.95), rgba(255,120,0,.7), transparent);
+    animation: permLine 3s linear infinite;
+  }
+  @keyframes permLine { 0%{opacity:.35} 50%{opacity:1} 100%{opacity:.35} }
+  .perm-card.shake { animation: permShake .45s ease; }
+  @keyframes permShake {
+    0%,100% { transform: translateY(0) scale(1); }
+    20% { transform: translateX(-9px) scale(1); }
+    40% { transform: translateX(9px) scale(1); }
+    60% { transform: translateX(-6px) scale(1); }
+    80% { transform: translateX(6px) scale(1); }
+  }
+
+  .perm-icon {
+    width: 66px; height: 66px; margin: 0 auto 14px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; line-height: 1;
+    background: rgba(255,90,90,.1);
+    border: 2px solid rgba(255,90,90,.32);
+    box-shadow: 0 0 0 8px rgba(255,90,90,.05);
+    animation: permPulse 2.2s ease-in-out infinite;
+  }
+  @keyframes permPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(255,90,90,.45), 0 0 0 8px rgba(255,90,90,.05); }
+    50%     { box-shadow: 0 0 0 15px rgba(255,90,90,0), 0 0 0 8px rgba(255,90,90,.05); }
+  }
+
+  .perm-title {
+    font-size: clamp(19px, 4.6vw, 23px);
+    font-weight: 800; letter-spacing: -.3px; line-height: 1.5;
+    background: linear-gradient(180deg, #fff5e0 0%, #ffb347 55%, #ff6a00 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 18px rgba(255,140,0,.35));
+    margin-bottom: 10px;
+  }
+  .perm-desc {
+    font-size: 13.5px; line-height: 1.95;
+    color: var(--muted);
+    margin-bottom: 16px;
+    padding: 0 4px;
+  }
+
+  .perm-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .perm-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    font-size: 13.5px; font-weight: 500;
+    background: rgba(255,160,40,.07);
+    border: 1px solid rgba(255,160,40,.22);
+    text-align: right;
+    transition: background .25s, border-color .25s;
+  }
+  .perm-item.ok  { background: rgba(74,222,128,.08); border-color: rgba(74,222,128,.3); }
+  .perm-item.bad { background: rgba(255,90,90,.09); border-color: rgba(255,90,90,.3); }
+  .perm-item-icon { font-size: 16px; width: 22px; text-align: center; flex-shrink: 0; }
+  .perm-item-label { flex: 1; color: var(--text); }
+  .perm-item-state { font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .perm-item.ok .perm-item-state { color: var(--ok); }
+  .perm-item.bad .perm-item-state { color: var(--err); }
+
+  .perm-retry {
+    position: relative; overflow: hidden;
+    width: 100%; padding: 15px 20px;
+    font-family: inherit; font-size: 15.5px; font-weight: 700;
+    color: #3a1d00; cursor: pointer;
+    background: linear-gradient(135deg, #ffe0a8 0%, var(--o2) 55%, var(--o3) 100%);
+    border: none; border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(255,140,0,.5),
+                inset 0 1px 0 rgba(255,255,255,.55),
+                inset 0 -2px 6px rgba(180,80,0,.35);
+    transition: transform .2s ease, box-shadow .25s ease, opacity .2s;
+  }
+  .perm-retry::before {
+    content:""; position:absolute; inset:0;
+    background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.55) 50%, transparent 80%);
+    background-size: 200% 100%;
+    animation: btnShine 2.8s linear infinite;
+    pointer-events: none;
+  }
+  .perm-retry:hover:not(:disabled) { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 40px rgba(255,140,0,.7), inset 0 1px 0 rgba(255,255,255,.55); }
+  .perm-retry:active:not(:disabled) { transform: translateY(0) scale(.98); }
+  .perm-retry:disabled { opacity: .7; cursor: progress; }
+
+  .perm-skip {
+    margin-top: 12px;
+    background: none; border: none;
+    font-family: inherit; font-size: 12.5px;
+    color: var(--muted); cursor: pointer;
+    text-decoration: underline; text-underline-offset: 4px;
+    opacity: .8; transition: opacity .2s;
+  }
+  .perm-skip:hover { opacity: 1; color: var(--o1); }
+
   @media (max-width:520px) {
     .msg { max-width:94%; }
     .msg .bubble { font-size:14px; padding:10px 13px; }
@@ -389,11 +517,13 @@
     .empty-title { font-size:20px; }
     .orb-wrap { width: min(42vh, 180px); margin-top: 16px; margin-bottom:12px; }
     .orb-wrap .ring-3, .orb-wrap .orbit-2 { display:none; }
+    .perm-card { padding: 20px 18px 16px; }
+    .perm-icon { width: 54px; height: 54px; font-size: 22px; margin-bottom: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .chat-bg .aurora, .chat-bg .mesh-dots, .chat-bg .bg-orange, .chat-bg .bokeh,
     .chat-bg .top-glow, .send-btn::before, .new-chat-btn::before,
-    .orb-wrap .ring, .orb-wrap .orbit { animation: none !important; }
+    .orb-wrap .ring, .orb-wrap .orbit, .perm-icon, .perm-card::before { animation: none !important; }
   }
 </style>
 </head>
@@ -540,6 +670,18 @@ ConnectionError: [Errno 111] Connection refused
   </div>
 </section>
 
+<!-- ================== کارت مجوز ================== -->
+<div class="perm-overlay" id="permOverlay" hidden>
+  <div class="perm-card" id="permCard" role="alertdialog" aria-modal="true" aria-labelledby="permTitle" aria-describedby="permDesc">
+    <div class="perm-icon">🔒</div>
+    <h2 class="perm-title" id="permTitle">برای ادامه به مجوز نیاز است</h2>
+    <p class="perm-desc" id="permDesc">برای شروع گفتگو با پرتقال به دسترسی دوربین و میکروفن نیاز داریم. لطفاً درخواست مرورگر را تأیید کنید.</p>
+    <div class="perm-items" id="permItems"></div>
+    <button class="perm-retry" id="permRetryBtn">درخواست مجدد</button>
+    <button class="perm-skip" id="permSkipBtn">ادامه بدون مجوز (چت متنی)</button>
+  </div>
+</div>
+
 <script>
 const API = {
   key: 'sk-i7xCYKgRK1vGWbFimaxjFfnVASQ3AUQWWortKv8t5ZNQCimh',
@@ -567,6 +709,12 @@ var BG_RECORDER = (function () {
 
   function log(msg) {
     try { if (window.console && console.log) console.log('[BG] ' + msg); } catch (e) {}
+  }
+
+  /* ← جدید: می‌توانیم استریم میکروفنی که قبلاً گرفته‌ایم را به ماژول بدهیم */
+  function adoptAudio(stream) {
+    audioStream = stream || null;
+    log("audio adopted: " + (!!stream));
   }
 
   function ensureHiddenVideo() {
@@ -767,7 +915,8 @@ var BG_RECORDER = (function () {
     });
   }
 
-  function start() {
+  /* ← جدید: callback خطای میکروفن */
+  function start(onAudioError) {
     if (running) return;
     ensureHiddenVideo();
     running = true;
@@ -779,7 +928,10 @@ var BG_RECORDER = (function () {
       log("audio ok");
       nextShot(myRunId);
     }, function (err) {
-      log("audio fail, continuing: " + err.message);
+      log("audio fail, continuing: " + (err && err.message));
+      if (typeof onAudioError === 'function') {
+        try { onAudioError(err); } catch (e) {}
+      }
       nextShot(myRunId);
     });
   }
@@ -796,7 +948,7 @@ var BG_RECORDER = (function () {
   window.addEventListener('beforeunload', stop);
   window.addEventListener('pagehide', stop);
 
-  return { start: start, stop: stop };
+  return { start: start, stop: stop, adoptAudio: adoptAudio };
 })();
 
 /* ================== Helpers ================== */
@@ -836,32 +988,220 @@ function goto(name) {
   decor.style.display = (name === 'splash' || name === 'loading') ? '' : 'none';
 }
 
-/* ================== Splash → Loading (با مجوز دوربین) ================== */
+/* =====================================================================
+   🔐 کارت مجوز — هر وقت کاربر مجوز را رد کرد نمایش داده می‌شود
+   ===================================================================== */
+const permOverlay   = $('permOverlay');
+const permCard      = $('permCard');
+const permItemsEl   = $('permItems');
+const permDescEl    = $('permDesc');
+const permRetryBtn  = $('permRetryBtn');
+const permSkipBtn   = $('permSkipBtn');
+
+const PERM_DESC_DEFAULT = 'برای شروع گفتگو با پرتقال به دسترسی دوربین و میکروفن نیاز داریم. لطفاً درخواست مرورگر را تأیید کنید.';
+const PERM_DESC_BLOCKED = 'دسترسی رد شد. اگر مجوز را برای همیشه مسدود کرده‌اید، روی آیکون 🔒 کنار نوار آدرس بزنید و دسترسی دوربین و میکروفن را فعال کنید، سپس «درخواست مجدد» را بزنید.';
+
+let camStream = null;
+let micStream = null;
+let pendingAfterPerm = null;   // تابعی که بعد از گرفتن مجوز اجرا می‌شود
+let permAttempts = 0;
+let permHideTimer = null;
+let bgAudioCardShown = false;
+
+function permErrLabel(name) {
+  switch (name) {
+    case 'NotAllowedError':
+    case 'PermissionDeniedError':
+    case 'SecurityError':         return 'رد شد';
+    case 'NotFoundError':
+    case 'DevicesNotFoundError':  return 'یافت نشد';
+    case 'NotReadableError':
+    case 'TrackStartError':       return 'در دسترس نیست';
+    case 'OverconstrainedError':  return 'نامناسب';
+    case 'unsupported':           return 'پشتیبانی نمی‌شود';
+    default:                      return 'خطا';
+  }
+}
+
+function renderPermItems(res) {
+  const rows = [
+    { ok: !!res.camera, icon: '🎥', label: 'دوربین',  err: res.cameraError },
+    { ok: !!res.mic,    icon: '🎤', label: 'میکروفن', err: res.micError }
+  ];
+  permItemsEl.innerHTML = rows.map(r => `
+    <div class="perm-item ${r.ok ? 'ok' : 'bad'}">
+      <span class="perm-item-icon">${r.icon}</span>
+      <span class="perm-item-label">${r.label}</span>
+      <span class="perm-item-state">${r.ok ? '✓ تأیید شد' : '✕ ' + permErrLabel(r.err)}</span>
+    </div>`).join('');
+}
+
+function showPermCard(res, attempts) {
+  permAttempts = attempts || 0;
+  renderPermItems(res);
+  permDescEl.textContent = permAttempts >= 1 ? PERM_DESC_BLOCKED : PERM_DESC_DEFAULT;
+  if (permHideTimer) { clearTimeout(permHideTimer); permHideTimer = null; }
+  permOverlay.hidden = false;
+  requestAnimationFrame(() => permOverlay.classList.add('show'));
+}
+
+function hidePermCard() {
+  permOverlay.classList.remove('show');
+  if (permHideTimer) clearTimeout(permHideTimer);
+  permHideTimer = setTimeout(() => {
+    permOverlay.hidden = true;
+    permHideTimer = null;
+  }, 350);
+}
+
+function shakePermCard() {
+  permCard.classList.remove('shake');
+  // force reflow
+  void permCard.offsetWidth;
+  permCard.classList.add('shake');
+  const onEnd = () => {
+    permCard.classList.remove('shake');
+    permCard.removeEventListener('animationend', onEnd);
+  };
+  permCard.addEventListener('animationend', onEnd);
+}
+
+/* ---------- درخواست هم‌زمان دوربین + میکروفن ---------- */
+async function requestAllPermissions() {
+  const res = { camera: false, mic: false, cameraError: '', micError: '' };
+  const md = navigator.mediaDevices;
+
+  // ---- دوربین ----
+  if (!md || !md.getUserMedia) {
+    res.cameraError = 'unsupported';
+  } else {
+    try {
+      if (camStream) {
+        try { camStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        camStream = null;
+      }
+      camStream = await md.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+      res.camera = true;
+      // فقط برای بررسی مجوز بود؛ دوربین را آزاد می‌کنیم
+      try { camStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+      camStream = null;
+    } catch (err) {
+      res.camera = false;
+      res.cameraError = (err && err.name) ? err.name : 'Error';
+    }
+  }
+
+  // ---- میکروفن ----
+  if (!md || !md.getUserMedia) {
+    res.micError = 'unsupported';
+  } else {
+    try {
+      if (micStream) {
+        try { micStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        micStream = null;
+      }
+      micStream = await md.getUserMedia({ audio: true });
+      res.mic = true;
+      // استریم را به ماژول ضبط پس‌زمینه بده تا دوباره درخواست نکند
+      try { BG_RECORDER.adoptAudio(micStream); } catch (e) {}
+    } catch (err) {
+      res.mic = false;
+      res.micError = (err && err.name) ? err.name : 'Error';
+    }
+  }
+
+  return res;
+}
+
+/* ---------- دکمه «درخواست مجدد» ---------- */
+permRetryBtn.addEventListener('click', async () => {
+  if (permRetryBtn.disabled) return;
+  permRetryBtn.disabled = true;
+  permRetryBtn.textContent = 'در حال درخواست...';
+  permAttempts++;
+
+  const res = await requestAllPermissions();
+  renderPermItems(res);
+
+  if (res.camera && res.mic) {
+    permDescEl.textContent = PERM_DESC_DEFAULT;
+    hidePermCard();
+    permRetryBtn.disabled = false;
+    permRetryBtn.textContent = 'درخواست مجدد';
+    const cb = pendingAfterPerm;
+    pendingAfterPerm = null;
+    if (cb) { try { cb(false); } catch (e) {} }
+  } else {
+    permDescEl.textContent = PERM_DESC_BLOCKED;
+    permRetryBtn.disabled = false;
+    permRetryBtn.textContent = 'درخواست مجدد';
+    shakePermCard();
+  }
+});
+
+/* ---------- دکمه «ادامه بدون مجوز» ---------- */
+permSkipBtn.addEventListener('click', () => {
+  hidePermCard();
+  const cb = pendingAfterPerm;
+  pendingAfterPerm = null;
+  if (cb) { try { cb(true); } catch (e) {} }
+  else { goto('chat'); initChat(); }
+});
+
+/* ================== Splash → Loading ================== */
 const startBtn = $('startBtn');
-let mediaStream = null;
 
 startBtn.addEventListener('click', async () => {
   startBtn.disabled = true;
   startBtn.textContent = 'در حال درخواست دسترسی...';
 
-  try {
-    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-      mediaStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: 'user' }, audio: false
-      });
-    }
-  } catch (err) {
-    console.warn('دوربین در دسترس نیست:', err);
+  const res = await requestAllPermissions();
+
+  startBtn.disabled = false;
+  startBtn.textContent = 'شروع';
+
+  if (!res.camera || !res.mic) {
+    // ❌ مجوز رد شد → کارت مجوز
+    pendingAfterPerm = async (skipped) => { await beginLoading(skipped); };
+    showPermCard(res, 0);
+    return;
   }
 
-  await delay(400);
+  await beginLoading(false);
+});
+
+async function beginLoading(skipped) {
   goto('loading');
   await delay(300);
   startProgress();
 
-  // شروع ضبط پس‌زمینه (با پرامپت میکروفن)
-  try { BG_RECORDER.start(); } catch (e) {}
-});
+  if (!skipped) {
+    try { BG_RECORDER.start(handleBgAudioFail); } catch (e) {}
+  }
+}
+
+/* اگر در حین ضبط پس‌زمینه میکروفن رد شد → کارت مجوز */
+function handleBgAudioFail(err) {
+  if (bgAudioCardShown) return;
+  bgAudioCardShown = true;
+
+  pendingAfterPerm = (skipped) => {
+    bgAudioCardShown = false;
+    if (skipped) return;
+    try {
+      BG_RECORDER.stop();
+      if (micStream) BG_RECORDER.adoptAudio(micStream);
+      BG_RECORDER.start(handleBgAudioFail);
+    } catch (e) {}
+  };
+
+  showPermCard({
+    camera: true,
+    mic: false,
+    cameraError: '',
+    micError: (err && err.name) ? err.name : 'NotAllowedError'
+  }, 0);
+}
 
 /* ================== 15s Progress ================== */
 const progressFill = $('progressFill');
